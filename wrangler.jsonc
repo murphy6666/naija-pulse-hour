@@ -3,6 +3,15 @@
   "name": "naija-pulse-hour",
   "main": "./worker.js",
   "compatibility_date": "2026-12-15",
+  "kv_namespaces": [
+    {
+      "binding": "FEED_KV",
+      "id": "7904998718ed4c7787f437b3b7285334"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
