@@ -1,5 +1,5 @@
-const CACHE_NAME = 'naija-pulse-hour-shell-v2';
-const SHELL = ['/', '/styles.css', '/app.js', '/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'naija-pulse-hour-shell-v3';
+const SHELL = ['./', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)));
@@ -21,12 +21,12 @@ self.addEventListener('fetch', (event) => {
       caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
     }
     return response;
-  }).catch(async () => (await caches.match(request)) || (request.mode === 'navigate' ? caches.match('/') : Response.error())));
+  }).catch(async () => (await caches.match(request)) || (request.mode === 'navigate' ? caches.match(new URL('./', self.location.href).href) : Response.error())));
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = event.notification.data?.url || '/';
+  const target = event.notification.data?.url || self.registration.scope;
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
     const existing = clients.find((client) => client.url.startsWith(self.location.origin));
     if (existing) return existing.focus().then(() => existing.navigate(target));

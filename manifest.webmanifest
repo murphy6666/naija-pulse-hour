@@ -2,12 +2,12 @@
   "name": "Naija Pulse Hour",
   "short_name": "Pulse Hour",
   "description": "Hourly technology and politics headlines from Nigeria and across Africa.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f7f6ed",
   "theme_color": "#0a3c32",
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

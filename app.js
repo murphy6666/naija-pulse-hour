@@ -2,9 +2,12 @@ const REFRESH_MS = 60 * 60 * 1000;
 const MAX_AGE_MS = 72 * 60 * 60 * 1000;
 const SEEN_KEY = 'naija-pulse-hour-seen-v1';
 const ALERTS_KEY = 'naija-pulse-hour-alerts-v1';
+const FEED_API_ORIGIN = location.hostname === 'murphy6666.github.io'
+  ? 'https://naija-pulse-hour.murphyokuonghae53.workers.dev'
+  : '';
 const FEEDS = {
-  technology: '/api/feed?topic=technology',
-  politics: '/api/feed?topic=politics'
+  technology: `${FEED_API_ORIGIN}/api/feed?topic=technology`,
+  politics: `${FEED_API_ORIGIN}/api/feed?topic=politics`
 };
 
 const $ = (id) => document.getElementById(id);
@@ -242,8 +245,8 @@ async function showNewStoryAlert(story) {
     const registration = app.registration || await navigator.serviceWorker.ready;
     await registration.showNotification('New Naija Pulse headline', {
       body: `${story.title} — ${story.source}`,
-      icon: '/icon.svg',
-      badge: '/icon.svg',
+      icon: './icon.svg',
+      badge: './icon.svg',
       tag: story.id,
       data: { url: story.link }
     });
@@ -311,7 +314,7 @@ async function toggleAlerts() {
     return;
   }
   try {
-    app.registration = await navigator.serviceWorker.register('/sw.js');
+    app.registration = await navigator.serviceWorker.register('./sw.js');
     let permission = Notification.permission;
     if (permission === 'default') permission = await Notification.requestPermission();
     if (permission === 'granted') {
@@ -351,7 +354,7 @@ $('play-again').addEventListener('click', buildQuiz);
 document.querySelectorAll('.filter').forEach((button) => button.addEventListener('click', () => setFilter(button.dataset.filter)));
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('/sw.js').then((registration) => { app.registration = registration; }).catch(() => {});
+  navigator.serviceWorker.register('./sw.js').then((registration) => { app.registration = registration; }).catch(() => {});
 }
 renderAlertState();
 renderShare();

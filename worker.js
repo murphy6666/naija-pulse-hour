@@ -12,14 +12,19 @@ const RSS_HEADERS = {
   accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
   'user-agent': 'Mozilla/5.0 (compatible; NaijaPulseHour/1.0)'
 };
-
+const CORS_HEADERS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'GET, OPTIONS',
+  'access-control-allow-headers': 'Accept'
+};
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
-      'x-content-type-options': 'nosniff'
+      'x-content-type-options': 'nosniff',
+      ...CORS_HEADERS
     }
   });
 }
@@ -46,7 +51,8 @@ function rssResponse(xml, source) {
       'cache-control': 'public, max-age=300, s-maxage=600',
       'x-content-type-options': 'nosniff',
       'vary': 'accept-encoding',
-      'x-feed-source': source
+      'x-feed-source': source,
+      ...CORS_HEADERS
     }
   });
 }
@@ -56,7 +62,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/health') return json({ ok: true, service: 'Naija Pulse Hour feed proxy' });
     if (url.pathname !== '/api/feed') return env.ASSETS.fetch(request);
-    if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET' } });
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...CORS_HEADERS, 'access-control-max-age': '86400' } });
+    if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, OPTIONS', ...CORS_HEADERS } });
 
     const topic = url.searchParams.get('topic');
     const query = FEEDS[topic];
