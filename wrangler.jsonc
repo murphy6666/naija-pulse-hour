@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
-  "name": "naija-pulse-hour-demo-261215",
+  "name": "naija-pulse-hour",
   "main": "./worker.js",
   "compatibility_date": "2026-12-15",
   "assets": {
