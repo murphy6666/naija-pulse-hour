@@ -3,6 +3,16 @@ const FEEDS = {
   politics: 'Africa politics OR election OR government Nigeria'
 };
 
+const FALLBACK_FEEDS = {
+  technology: 'https://techcabal.com/feed/',
+  politics: 'https://www.premiumtimesng.com/tag/2027-elections/feed/'
+};
+
+const RSS_HEADERS = {
+  accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+  'user-agent': 'Mozilla/5.0 (compatible; NaijaPulseHour/1.0)'
+};
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -10,6 +20,33 @@ function json(data, status = 200) {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff'
+    }
+  });
+}
+
+async function fetchRss(feedUrl) {
+  try {
+    const upstream = await fetch(feedUrl, {
+      headers: RSS_HEADERS,
+      cf: { cacheTtl: 300, cacheEverything: true }
+    });
+    if (!upstream.ok) return null;
+    const xml = await upstream.text();
+    if (!xml.includes('<rss') || xml.length > 2_000_000) return null;
+    return xml;
+  } catch (error) {
+    return null;
+  }
+}
+
+function rssResponse(xml, source) {
+  return new Response(xml, {
+    headers: {
+      'content-type': 'application/rss+xml; charset=utf-8',
+      'cache-control': 'public, max-age=300, s-maxage=600',
+      'x-content-type-options': 'nosniff',
+      'vary': 'accept-encoding',
+      'x-feed-source': source
     }
   });
 }
@@ -31,24 +68,14 @@ export default {
     feedUrl.searchParams.set('gl', 'NG');
     feedUrl.searchParams.set('ceid', 'NG:en');
 
-    try {
-      const upstream = await fetch(feedUrl.toString(), {
-        headers: { accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8' },
-        cf: { cacheTtl: 600, cacheEverything: true }
-      });
-      if (!upstream.ok) return json({ error: 'The upstream news feed is temporarily unavailable.' }, 502);
-      const xml = await upstream.text();
-      if (!xml.includes('<rss') || xml.length > 2_000_000) return json({ error: 'The upstream response was not a usable RSS feed.' }, 502);
-      return new Response(xml, {
-        headers: {
-          'content-type': 'application/rss+xml; charset=utf-8',
-          'cache-control': 'public, max-age=300, s-maxage=600',
-          'x-content-type-options': 'nosniff',
-          'vary': 'accept-encoding'
-        }
-      });
-    } catch (error) {
-      return json({ error: 'Could not reach the upstream news feed.' }, 502);
+    const primaryXml = await fetchRss(feedUrl.toString());
+    if (primaryXml) return rssResponse(primaryXml, 'google-news');
+
+    const fallbackXml = await fetchRss(FALLBACK_FEEDS[topic]);
+    if (fallbackXml) {
+      const source = topic === 'technology' ? 'techcabal' : 'premium-times-2027-elections';
+      return rssResponse(fallbackXml, source);
     }
+    return json({ error: 'The primary and publisher fallback feeds are temporarily unavailable.' }, 502);
   }
 };

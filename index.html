@@ -1,19 +1,104 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a3c32">
-<meta name="description" content="A sample news quiz for curious Nigerians. Three quick rounds on global stories that matter closer to home.">
-<title>Naija Pulse Hour — The world, closer to home</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a3c32">
+  <meta name="description" content="Hourly headlines on African technology and politics, with a quick news quiz and WhatsApp sharing.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>Naija Pulse Hour — The world, closer to home</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="top"><div class="shell nav"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="25" height="20" viewBox="0 0 25 20" fill="none"><path d="M1 10h5l2.5-6 4 12 3.5-8 2 3h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>naija pulse hour<span style="color:#d5f26b">.</span></span></div><div class="nav-right"><span class="small-dot"></span><span class="sample-badge">Prototype · 3 rounds</span></div></div></header>
-<section class="hero"><div class="shell hero-inner"><div><div class="eyebrow">The world, closer to home</div><h1>Big news.<br><em>Naija perspective.</em></h1><p class="hero-copy">A little global context for your daily gist. Test what you know about the stories shaping Nigeria and Africa.</p></div><div class="hero-meta"><span class="big">03</span><span class="caption">quick rounds<br>one curious you</span></div></div></section>
-<main class="shell main"><section aria-label="News quiz"><p class="notice"><span class="notice-icon">i</span><span><strong>Sample edition.</strong> These are three hand-picked demo stories, not a live hourly feed. Alerts are not active.</span></p><div class="section-top"><div><p class="section-label">Your news break</p><h2 class="section-title">Pick a topic. Get the gist.</h2></div><span class="round-count" id="round-count">3 sample rounds</span></div><div class="filters" role="group" aria-label="Filter rounds by topic"><button class="filter" data-filter="all" aria-pressed="true">All stories</button><button class="filter" data-filter="technology" aria-pressed="false">Technology</button><button class="filter" data-filter="politics" aria-pressed="false">Politics</button></div>
-<article class="quiz" aria-live="polite"><div class="quiz-inner"><div class="quiz-body" id="quiz-body"><div class="card-top"><span class="pill" id="category">Technology</span><span class="card-round" id="card-round">Round 01 / 03</span></div><h2 class="question" id="question"></h2><p class="question-intro" id="question-intro"></p><div class="options" id="options"></div><div class="result" id="result" hidden><div class="result-title" id="result-title"></div><p id="explanation"></p><span class="impact-label">Why it matters here</span><p id="impact"></p></div><button class="next" id="next" hidden>Next round <span aria-hidden="true">→</span></button></div><div class="finish" id="finish" hidden><div class="finish-symbol" aria-hidden="true">✳</div><div class="section-label">Round complete</div><h2 id="finish-title">That’s the gist.</h2><p id="finish-text"></p><button class="next" id="restart">Play the samples again <span aria-hidden="true">↻</span></button></div></div><div class="source-row" id="source-row"><span><strong>THE SOURCE</strong> &nbsp;·&nbsp; <span id="published"></span></span><a id="source" target="_blank" rel="noopener noreferrer">Read on Reuters ↗</a></div></article></section>
-<aside class="side"><section class="side-card"><p class="side-title">Your pulse</p><div class="score-row"><div class="score-number"><span id="score">0</span><small> / 3</small></div><div class="score-copy">correct answers<br>in this session</div></div><div class="progress" aria-hidden="true"><i></i><i></i><i></i></div><div class="progress-copy" id="progress-copy">0 of 3 rounds played</div></section><section class="side-card share-card"><p class="side-title">Pass the gist along</p><h3>Good news is<br>better shared.</h3><p>Bring your people into the conversation. Make your pick, then share the sample.</p><div class="share-preview" id="share-preview">Naija Pulse Hour ✳\nA little global context for your daily gist. Try the 3 sample rounds!</div><a class="share-link" id="share-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/">↗ &nbsp; Share on WhatsApp</a><p class="share-note">Opens WhatsApp with a message to review. Nothing is sent automatically.</p></section><div class="how">Made for curious minds, low data and quick breaks. No login. No personal data collected.</div></aside></main>
-<footer class="footer"><div class="shell footer-inner"><strong>NAIJA PULSE HOUR ✳</strong><span>Demo stories · Source dates shown · Not a live feed</span></div></footer>
-<script src="app.js"></script>
-</body></html>
+  <header class="top">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="Naija Pulse Hour home">
+        <span class="brand-mark" aria-hidden="true"><svg width="25" height="20" viewBox="0 0 25 20" fill="none"><path d="M1 10h5l2.5-6 4 12 3.5-8 2 3h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>naija pulse hour<span class="brand-dot">.</span></span>
+      </a>
+      <div class="nav-right"><span class="live-dot" aria-hidden="true"></span><span id="feed-live-status">Connecting to the news feed…</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="shell hero-inner">
+      <div>
+        <div class="eyebrow">The world, closer to home</div>
+        <h1>Big news.<br><em>Naija perspective.</em></h1>
+        <p class="hero-copy">Fresh technology and politics headlines from Nigeria and across Africa, picked up from publishers around the world.</p>
+      </div>
+      <div class="hero-meta"><span class="big">60</span><span class="caption">minute feed<br>one curious you</span></div>
+    </div>
+  </section>
+
+  <main class="shell main">
+    <div class="main-column">
+      <p class="notice"><span class="notice-icon" aria-hidden="true">i</span><span>Headlines use Google News, with TechCabal technology and Premium Times politics RSS fallbacks. Stories link to publishers. This page checks for new stories every 60 minutes while it stays open.</span></p>
+
+      <section aria-labelledby="feed-heading">
+        <div class="section-top">
+          <div><p class="section-label">Your news break</p><h2 class="section-title" id="feed-heading">What’s moving across Africa?</h2></div>
+          <button class="refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+        </div>
+        <div class="feed-meta"><span id="last-checked">Loading headlines…</span><span id="next-check"></span></div>
+        <div class="filters" role="group" aria-label="Filter news by topic">
+          <button class="filter" data-filter="all" aria-pressed="true" type="button">All stories</button>
+          <button class="filter" data-filter="technology" aria-pressed="false" type="button">Technology</button>
+          <button class="filter" data-filter="politics" aria-pressed="false" type="button">Politics</button>
+        </div>
+        <p class="feed-status" id="feed-status" role="status" aria-live="polite">Getting the latest headlines…</p>
+        <div class="story-list" id="stories" aria-live="polite"></div>
+      </section>
+
+      <section class="quiz-section" aria-labelledby="quiz-heading">
+        <div class="section-top quiz-heading-row">
+          <div><p class="section-label">Play the pulse</p><h2 class="section-title" id="quiz-heading">Quick gist check</h2></div>
+          <span class="round-count" id="quiz-count">3 quick rounds</span>
+        </div>
+        <p class="quiz-intro">Can you match a publisher to one of today’s headlines? The questions use stories currently in the feed.</p>
+        <div class="quiz-empty" id="quiz-empty" hidden>There aren’t enough fresh headlines for a quiz just yet. Check back after the feed refreshes.</div>
+        <article class="quiz-card" id="quiz-card" aria-live="polite" hidden>
+          <div class="card-top"><span class="pill">Gist check</span><span class="card-round" id="quiz-step">Round 01 / 03</span></div>
+          <h3 class="question" id="question"></h3>
+          <div class="options" id="choices"></div>
+          <div class="quiz-result" id="quiz-result" hidden><p class="result-title" id="result-title"></p><p id="result-text"></p></div>
+          <button class="next" id="next" type="button" hidden>Next round <span aria-hidden="true">→</span></button>
+        </article>
+        <div class="quiz-done" id="quiz-done" hidden><div class="finish-symbol" aria-hidden="true">✳</div><p class="section-label">Round complete</p><h3 id="finish-title">That’s the gist.</h3><p id="finish-text"></p><button class="next" id="play-again" type="button">Play again <span aria-hidden="true">↻</span></button></div>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Your pulse tools">
+      <section class="side-card alert-card">
+        <p class="side-title">Hourly alerts</p>
+        <h2>Stay in the loop.</h2>
+        <p>Opt in to a notification when a fresh headline appears. Checks run hourly while this page is open.</p>
+        <button class="alert-button" id="alerts-toggle" type="button">Turn on alerts</button>
+        <p class="alert-state" id="alerts-state" role="status" aria-live="polite">Alerts are off.</p>
+      </section>
+
+      <section class="side-card score-card">
+        <p class="side-title">Your pulse</p>
+        <div class="score-row"><div class="score-number"><span id="score">0</span><small> / 3</small></div><div class="score-copy">correct answers<br>this session</div></div>
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="progress-copy" id="progress-copy">0 of 3 rounds played</div>
+      </section>
+
+      <section class="side-card share-card">
+        <p class="side-title">Pass the gist along</p>
+        <h2>Good news is<br>better shared.</h2>
+        <p>Bring your people into the conversation. Share the live pulse on WhatsApp.</p>
+        <div class="share-preview" id="share-preview">Naija Pulse Hour ✳\nHourly technology and politics headlines from Nigeria and Africa. Have a look!</div>
+        <a class="share-link" id="share-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/">↗ &nbsp; Share on WhatsApp</a>
+        <p class="share-note">WhatsApp opens a message for you to review. Nothing is sent automatically.</p>
+      </section>
+
+      <p class="how">Made for curious minds, low data and quick breaks. No login. No personal data collected.</p>
+    </aside>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><strong>NAIJA PULSE HOUR ✳</strong><span>Live headlines · Sources linked · New stories checked hourly while open</span></div></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
